@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="jv">
+  <head>
+    <script>
+      window["__codeletBootstrap__"] = JSON.parse('{"A":"A","B":"20260630-01-bb24b23"}');
+    </script>
+    <script src="/_sdk/e4192b04afde3ce7.telemetry_sdk.js" integrity="sha512-4eZpyKBd3YJnsIPrIpaBqo7QT5UZ6+KSFXkSu1IQiB7jKM8y67ChRhZ5Yh6JfuOJCbPdISiNcS6nLKZzIMG1uQ=="></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sinau Aksara Jawa</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700;800&amp;family=Alegreya+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --gold: #c9a84c;
+        --dark-brown: #3b2314;
+        --cream: #f5ecd7;
+        --warm-black: #1a1208;
+        --medium-brown: #6b4226;
+      }
+      body {
+        font-family: "Alegreya Sans", sans-serif;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Alegreya", serif;
+      }
+      #landing {
+        min-height: 100vh;
+        background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.65)), url("images/joglo.jpg");
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .page {
+        display: none;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+      .page.active {
+        display: block;
+        opacity: 1;
+      }
+
+      .batik-border {
+        border: 3px solid var(--gold);
+        border-image: repeating-linear-gradient(45deg, var(--gold), var(--gold) 4px, transparent 4px, transparent 8px) 6;
+      }
+
+      .glow-btn {
+        box-shadow: 0 0 12px rgba(201, 168, 76, 0.4);
+        transition: all 0.3s ease;
+      }
+      .glow-btn:hover {
+        box-shadow: 0 0 24px rgba(201, 168, 76, 0.7);
+        transform: translateY(-2px);
+      }
+
+      .aksara-card {
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .aksara-card:hover {
+        transform: scale(1.08) rotate(-1deg);
+        box-shadow: 0 8px 24px rgba(59, 35, 20, 0.3);
+      }
+
+      @keyframes floatBatik {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-10px) rotate(2deg);
+        }
+      }
+      .float-anim {
+        animation: floatBatik 4s ease-in-out infinite;
+      }
+
+      .drag-item {
+        cursor: grab;
+        touch-action: none;
+      }
+      .drag-item.dragging {
+        opacity: 0.5;
+        cursor: grabbing;
+      }
+      .drop-zone {
+        min-height: 48px;
+        border: 2px dashed var(--gold);
+        border-radius: 8px;
+        transition: background 0.2s;
+      }
+      .drop-zone.over {
+        background: rgba(201, 168, 76, 0.2);
+      }
+      .drop-zone.correct {
+        border-color: #16a34a;
+        background: rgba(22, 163, 74, 0.1);
+      }
+      .drop-zone.wrong {
+        border-color: #dc2626;
+        background: rgba(220, 38, 38, 0.1);
+      }
+
+      .nav-item {
+        transition: all 0.2s ease;
+      }
+      .nav-item:hover {
+        background: rgba(201, 168, 76, 0.15);
+      }
+      .nav-item.active-nav {
+        background: rgba(201, 168, 76, 0.25);
+        border-left: 3px solid var(--gold);
+      }
+
+      .badge {
+        opacity: 0.3;
+        filter: grayscale(1);
+        transition: all 0.3s;
+      }
+      .badge.earned {
+        opacity: 1;
+        filter: grayscale(0);
+      }
+
+      .ornament-corner {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        background: radial-gradient(circle, var(--gold) 2px, transparent 2px), radial-gradient(circle, var(--gold) 1px, transparent 1px);
+        background-size:
+          12px 12px,
+          6px 6px;
+        opacity: 0.4;
+      }
+    </style>
+    <script src="/_sdk/5d8c692e132d2125.resizing_sdk.js" type="text/javascript" integrity="sha512-/Du3Fqe12kKsCd3BrbaNQEPtMxQi9S5hbJhnTf09AAilpqYsGa4N0rnimSX1Ui4dwNElKlen6VlI+E1n/NEfrA=="></script>
+  </head>
+  <body data-template-id="__page-root" class="min-h-screen relative overflow-x-hidden" style="background: var(--cream)">
+    <!-- Audio Toggle -->
+    <button id="audio-toggle" class="fixed top-4 right-4 z-50 w-10 h-10 rounded-full flex items-center justify-center" style="background: var(--dark-brown); color: var(--gold)" aria-label="Toggle musik">
+      <i data-lucide="volume-x" id="audio-icon-off"></i>
+      <i data-lucide="volume-2" id="audio-icon-on" class="hidden"></i>
+    </button>
+    <!-- LANDING PAGE -->
+    <div id="page-landing" class="page active">
+      <div class="relative w-full flex flex-col items-center justify-center min-h-screen overflow-hidden">
+        <!-- Background Joglo -->
+        <img src="images/joglo.png" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+
+        <!-- Overlay gelap -->
+        <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.65))"></div>
+
+        <!-- Ornamen -->
+        <div class="ornament-corner top-4 left-4 float-anim"></div>
+        <div class="ornament-corner top-4 right-4 float-anim" style="animation-delay: 1s"></div>
+        <div class="ornament-corner bottom-4 left-4 float-anim" style="animation-delay: 2s"></div>
+        <div class="ornament-corner bottom-4 right-4 float-anim" style="animation-delay: 3s"></div>
+
+        <!-- Isi tengah -->
+        <div class="relative z-10 text-center px-6 max-w-2xl">
+          <div class="mb-6 flex justify-center">
+            <img src="images/guru.jpg" alt="Guru Bahasa Jawa" class="w-40 h-40 md:w-52 md:h-52 rounded-full object-cover border-4 shadow-lg" style="border-color: var(--gold)" />
+          </div>
+          <div class="mb-6 text-6xl">꧁</div>
+
+          <h1 class="text-4xl md:text-6xl font-bold mb-4" style="color: var(--gold)">Sinau Aksara Jawa</h1>
+
+          <p class="text-lg md:text-xl mb-10" style="color: var(--cream)">Sinau Budaya lan Aksara Jawa Kanthi Nyenengake</p>
+
+          <button class="glow-btn px-8 py-4 rounded-lg text-lg font-bold" style="background: var(--gold); color: var(--dark-brown)" onclick="showPage('main')">Mulai Sinau</button>
+        </div>
+      </div>
+    </div>
+    
+    
+    <!-- MAIN APP -->
+    <div id="page-main" class="page">
+      <!-- Top Nav -->
+      <nav class="sticky top-0 z-40 shadow-md" style="background: var(--dark-brown)">
+        <div class="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
+          <button onclick="showPage('landing')" class="flex items-center gap-2" style="color: var(--gold)"><i data-lucide="home" style="width: 20px; height: 20px"></i> <span class="hidden sm:inline font-bold">Wiwitan</span></button>
+          <div class="flex gap-1 sm:gap-3 overflow-x-auto">
+            <button onclick="showSection('wulangan')" class="nav-item px-2 sm:px-3 py-2 rounded text-xs sm:text-sm" style="color: var(--cream)" data-nav="wulangan">📜 Wulangan</button>
+            <button onclick="showSection('gladhen')" class="nav-item px-2 sm:px-3 py-2 rounded text-xs sm:text-sm" style="color: var(--cream)" data-nav="gladhen">🎯 Gladhen</button>
+            <button onclick="showSection('upload')" class="nav-item px-2 sm:px-3 py-2 rounded text-xs sm:text-sm" style="color: var(--cream)" data-nav="upload">📤 Ngunggah</button>
+            <button onclick="showSection('biji')" class="nav-item px-2 sm:px-3 py-2 rounded text-xs sm:text-sm" style="color: var(--cream)" data-nav="biji">🏆 Biji</button>
+            <button onclick="showSection('babagan')" class="nav-item px-2 sm:px-3 py-2 rounded text-xs sm:text-sm" style="color: var(--cream)" data-nav="babagan">ℹ️ Babagan</button>
+          </div>
+        </div>
+      </nav>
+      <main class="max-w-6xl mx-auto px-4 py-8">
+        <!-- WULANGAN -->
+        <section id="sec-wulangan" class="section-content">
+          <h2 data-template-id="wulangan-title" class="canva-text text-3xl font-bold mb-6" style="color: var(--dark-brown)"></h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <button onclick="showMateri('nglegena')" class="batik-border p-6 rounded-lg text-left aksara-card" style="background: white">
+              <h3 data-template-id="materi-nglegena-title" class="canva-text text-xl font-bold mb-2" style="color: var(--dark-brown)">ꦲꦏ꧀ꦱꦫꦗꦮ — Aksara Nglegena</h3>
+              <p data-template-id="materi-nglegena-desc" class="canva-text text-sm" style="color: var(--medium-brown)"></p>
+            </button>
+            <button onclick="showMateri('sandhangan')" class="batik-border p-6 rounded-lg text-left aksara-card" style="background: white">
+              <h3 data-template-id="materi-sandhangan-title" class="canva-text text-xl font-bold mb-2" style="color: var(--dark-brown)">ꦱꦤ꧀ꦝꦔꦤ꧀ — Sandhangan</h3>
+              <p data-template-id="materi-sandhangan-desc" class="canva-text text-sm" style="color: var(--medium-brown)"></p>
+            </button>
+            <button onclick="showMateri('pasangan')" class="batik-border p-6 rounded-lg text-left aksara-card" style="background: white">
+              <h3 data-template-id="materi-pasangan-title" class="canva-text text-xl font-bold mb-2" style="color: var(--dark-brown)">ꦥꦱꦔꦤ꧀ — Pasangan</h3>
+              <p data-template-id="materi-pasangan-desc" class="canva-text text-sm" style="color: var(--medium-brown)"></p>
+            </button>
+            <button onclick="showMateri('angka')" class="batik-border p-6 rounded-lg text-left aksara-card" style="background: white">
+              <h3 data-template-id="materi-angka-title" class="canva-text text-xl font-bold mb-2" style="color: var(--dark-brown)">ꦲꦁꦏ — Angka</h3>
+              <p data-template-id="materi-angka-desc" class="canva-text text-sm" style="color: var(--medium-brown)"></p>
+            </button>
+          </div>
+          <!-- Materi Detail -->
+          <div id="materi-detail" class="hidden">
+            <button onclick="hideMateri()" class="mb-4 flex items-center gap-2 font-bold" style="color: var(--gold)"><i data-lucide="arrow-left" style="width: 18px; height: 18px"></i> Wangsul</button>
+            <div id="materi-content" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-4"></div>
+          </div>
+        </section>
+        <!-- GLADHEN -->
+        <section id="sec-gladhen" class="section-content hidden">
+          <h2 data-template-id="gladhen-title" class="canva-text text-3xl font-bold mb-6" style="color: var(--dark-brown)"></h2>
+          <div class="flex gap-4 mb-6">
+            <button onclick="showGladhen('menjodohkan')" id="tab-menjodohkan" class="glow-btn px-4 py-2 rounded-lg font-bold" style="background: var(--gold); color: var(--dark-brown)">Menjodohken</button>
+            <button onclick="showGladhen('menulis')" id="tab-menulis" class="px-4 py-2 rounded-lg font-bold border-2" style="border-color: var(--gold); color: var(--dark-brown)">Nyerat Arti</button>
+          </div>
+          <!-- Menjodohkan -->
+          <div id="gladhen-menjodohkan">
+            <div class="flex justify-between items-center mb-4">
+              <span data-template-id="timer-label" class="canva-text font-bold" style="color: var(--dark-brown)"></span> <span id="match-timer" class="font-mono text-xl font-bold" style="color: var(--gold)">00:00</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div id="drag-items" class="space-y-3"></div>
+              <div id="drop-zones" class="space-y-3"></div>
+            </div>
+            <div id="match-result" class="mt-4 text-center hidden">
+              <p id="match-score" class="text-2xl font-bold" style="color: var(--gold)"></p>
+            </div>
+            <button onclick="initMenjodohkan()" class="mt-4 glow-btn px-6 py-2 rounded-lg font-bold" style="background: var(--gold); color: var(--dark-brown)">Baleni Maneh</button>
+          </div>
+          <!-- Menulis Arti -->
+          <div id="gladhen-menulis" class="hidden">
+            <div id="menulis-questions" class="space-y-4"></div>
+            <div id="menulis-result" class="mt-4 text-center hidden">
+              <p id="menulis-score" class="text-2xl font-bold" style="color: var(--gold)"></p>
+            </div>
+            <button onclick="checkMenulis()" class="mt-4 glow-btn px-6 py-2 rounded-lg font-bold" style="background: var(--gold); color: var(--dark-brown)">Priksa Wangsulan</button>
+            <button onclick="initMenulis()" class="mt-4 ml-2 px-6 py-2 rounded-lg font-bold border-2" style="border-color: var(--gold); color: var(--dark-brown)">Baleni Maneh</button>
+          </div>
+        </section>
+        <!-- UPLOAD -->
+        <section id="sec-upload" class="section-content hidden">
+          <h2 data-template-id="upload-title" class="canva-text text-3xl font-bold mb-4" style="color: var(--dark-brown)"></h2>
+          <p data-template-id="upload-instruction" class="canva-text mb-6" style="color: var(--medium-brown)"></p>
+          <div class="space-y-4 mb-6">
+            <div class="batik-border p-4 rounded-lg" style="background: white">
+              <p class="font-bold" style="color: var(--dark-brown)">1. Budi lunga menyang pasar.</p>
+            </div>
+            <div class="batik-border p-4 rounded-lg" style="background: white">
+              <p class="font-bold" style="color: var(--dark-brown)">2. Tono tuku roti lan susu.</p>
+            </div>
+            <div class="batik-border p-4 rounded-lg" style="background: white">
+              <p class="font-bold" style="color: var(--dark-brown)">3. Rudi nyapu kelas saben dina.</p>
+            </div>
+            <div class="batik-border p-4 rounded-lg" style="background: white">
+              <p class="font-bold" style="color: var(--dark-brown)">4. Ibu masak sayur lodeh.</p>
+            </div>
+            <div class="batik-border p-4 rounded-lg" style="background: white">
+              <p class="font-bold" style="color: var(--dark-brown)">5. Dani nulis aksara Jawa.</p>
+            </div>
+          </div>
+          <div class="batik-border p-6 rounded-lg" style="background: white">
+            <input type="file" id="upload-input" accept="image/*" class="hidden" onchange="handleUpload(event)" />
+            <button onclick="document.getElementById('upload-input').click()" class="glow-btn px-6 py-3 rounded-lg font-bold flex items-center gap-2 mx-auto" style="background: var(--gold); color: var(--dark-brown)">
+              <i data-lucide="upload" style="width: 20px; height: 20px"></i> Pilih Gambar
+            </button>
+            <div id="upload-preview" class="mt-4 hidden text-center">
+              <img id="preview-img" class="max-w-full max-h-64 mx-auto rounded-lg shadow-lg mb-4" />
+              <button onclick="submitUpload()" class="glow-btn px-6 py-2 rounded-lg font-bold" style="background: var(--dark-brown); color: var(--gold)">Kirim Wangsulan</button>
+            </div>
+            <div id="upload-success" class="mt-4 hidden text-center p-4 rounded-lg" style="background: rgba(22, 163, 74, 0.1)">
+              <p class="text-lg font-bold" style="color: #16a34a">✓ Wangsulan sampun dikirim!</p>
+            </div>
+          </div>
+        </section>
+        <!-- BIJI -->
+        <section id="sec-biji" class="section-content hidden">
+          <h2 data-template-id="biji-title" class="canva-text text-3xl font-bold mb-6" style="color: var(--dark-brown)"></h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="batik-border p-6 rounded-lg text-center" style="background: white">
+              <p class="text-sm mb-1" style="color: var(--medium-brown)">Menjodohken</p>
+              <p id="score-match" class="text-3xl font-bold" style="color: var(--gold)">0</p>
+            </div>
+            <div class="batik-border p-6 rounded-lg text-center" style="background: white">
+              <p class="text-sm mb-1" style="color: var(--medium-brown)">Nyerat Arti</p>
+              <p id="score-menulis" class="text-3xl font-bold" style="color: var(--gold)">0</p>
+            </div>
+            <div class="batik-border p-6 rounded-lg text-center" style="background: white">
+              <p class="text-sm mb-1" style="color: var(--medium-brown)">Gunggung</p>
+              <p id="score-total" class="text-3xl font-bold" style="color: var(--gold)">0</p>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold mb-4" style="color: var(--dark-brown)">🏅 Penghargaan</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div id="badge-1" class="badge batik-border p-4 rounded-lg text-center" style="background: white">
+              <div class="text-3xl mb-2">🎭</div>
+              <p class="font-bold" style="color: var(--dark-brown)">Warga Budaya Jawa</p>
+              <p class="text-xs" style="color: var(--medium-brown)">Rampung gladhen 1</p>
+            </div>
+            <div id="badge-2" class="badge batik-border p-4 rounded-lg text-center" style="background: white">
+              <div class="text-3xl mb-2">📜</div>
+              <p class="font-bold" style="color: var(--dark-brown)">Ahli Aksara</p>
+              <p class="text-xs" style="color: var(--medium-brown)">Biji ≥ 80</p>
+            </div>
+            <div id="badge-3" class="badge batik-border p-4 rounded-lg text-center" style="background: white">
+              <div class="text-3xl mb-2">✍️</div>
+              <p class="font-bold" style="color: var(--dark-brown)">Penulis Aksara Jawa</p>
+              <p class="text-xs" style="color: var(--medium-brown)">Ngunggah wangsulan</p>
+            </div>
+          </div>
+          <button onclick="saveScore()" class="mt-6 glow-btn px-6 py-3 rounded-lg font-bold" style="background: var(--gold); color: var(--dark-brown)">Simpen Biji</button>
+          <div id="save-status" class="mt-2 text-center hidden"></div>
+        </section>
+        <!-- BABAGAN -->
+        <section id="sec-babagan" class="section-content hidden">
+          <h2 data-template-id="babagan-title" class="canva-text text-3xl font-bold mb-6" style="color: var(--dark-brown)"></h2>
+          <div class="batik-border p-8 rounded-lg" style="background: white">
+            <p data-template-id="babagan-text" class="canva-text leading-relaxed" style="color: var(--medium-brown)"></p>
+          </div>
+        </section>
+      </main>
+      <!-- Footer -->
+      <footer class="py-6 text-center" style="background: var(--dark-brown)">
+        <p class="italic" style="color: var(--gold)">"Nguri-uri Budaya Jawa minangka Warisan Bangsa."</p>
+
+        <p id="datetime" style="color: white; margin-top: 10px"></p>
+      </footer>
+    </div>
+    <script>
+      function updateDateTime() {
+        const now = new Date();
+
+        const options = {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          timeZone: "Asia/Jakarta",
+        };
+
+        const tanggal = new Intl.DateTimeFormat("id-ID", options).format(now);
+
+        document.getElementById("datetime").innerHTML = "📅 " + tanggal + " WIB";
+      }
+
+      updateDateTime();
+
+      // update setiap detik
+      setInterval(updateDateTime, 1000);
+    </script>
+    <script src="/_sdk/1b3fd03dc4388925.editing_sdk.js" integrity="sha512-HMKOzljDmMX17c/2qSxjmF+UiKp+R4otySq8hHaEvGRy/hvyWCt6bbZj/JXZ7SqUr0MevSDJLobqwuD/kiyBkg=="></script>
+    <script src="/_sdk/48bf7c4c70d0d03c.data_sdk.js" integrity="sha512-e/yrQJz+prdXXt4yUvxXhl1WBGu3BRkP8X0fipGXI5gqiFClI7wI6K3TQnD7d63vx+BVhwzIvY6r8OrpX7lXJA=="></script>
+    <script>
+      // --- DATA ---
+      const materiData = {
+        nglegena: [
+          { aksara: "ꦲ", latin: "ha" },
+          { aksara: "ꦤ", latin: "na" },
+          { aksara: "ꦕ", latin: "ca" },
+          { aksara: "ꦫ", latin: "ra" },
+          { aksara: "ꦏ", latin: "ka" },
+          { aksara: "ꦢ", latin: "da" },
+          { aksara: "ꦠ", latin: "ta" },
+          { aksara: "ꦱ", latin: "sa" },
+          { aksara: "ꦮ", latin: "wa" },
+          { aksara: "ꦭ", latin: "la" },
+          { aksara: "ꦥ", latin: "pa" },
+          { aksara: "ꦝ", latin: "dha" },
+          { aksara: "ꦗ", latin: "ja" },
+          { aksara: "ꦪ", latin: "ya" },
+          { aksara: "ꦚ", latin: "nya" },
+          { aksara: "ꦩ", latin: "ma" },
+          { aksara: "ꦒ", latin: "ga" },
+          { aksara: "ꦧ", latin: "ba" },
+          { aksara: "ꦛ", latin: "tha" },
+          { aksara: "ꦔ", latin: "nga" },
+        ],
+        sandhangan: [
+          { aksara: "ꦶ", latin: "i (wulu)" },
+          { aksara: "ꦸ", latin: "u (suku)" },
+          { aksara: "ꦺ", latin: "é (taling)" },
+          { aksara: "ꦺꦴ", latin: "o (taling tarung)" },
+          { aksara: "ꦼ", latin: "e (pepet)" },
+          { aksara: "ꦂ", latin: "r (layar)" },
+          { aksara: "ꦃ", latin: "h (wignyan)" },
+          { aksara: "ꦁ", latin: "ng (cecak)" },
+        ],
+        pasangan: [
+          { aksara: "꧀ꦲ", latin: "ha" },
+          { aksara: "꧀ꦤ", latin: "na" },
+          { aksara: "꧀ꦕ", latin: "ca" },
+          { aksara: "꧀ꦫ", latin: "ra" },
+          { aksara: "꧀ꦏ", latin: "ka" },
+          { aksara: "꧀ꦢ", latin: "da" },
+          { aksara: "꧀ꦠ", latin: "ta" },
+          { aksara: "꧀ꦱ", latin: "sa" },
+          { aksara: "꧀ꦮ", latin: "wa" },
+          { aksara: "꧀ꦭ", latin: "la" },
+        ],
+        angka: [
+          { aksara: "꧑", latin: "1" },
+          { aksara: "꧒", latin: "2" },
+          { aksara: "꧓", latin: "3" },
+          { aksara: "꧔", latin: "4" },
+          { aksara: "꧕", latin: "5" },
+          { aksara: "꧖", latin: "6" },
+          { aksara: "꧗", latin: "7" },
+          { aksara: "꧘", latin: "8" },
+          { aksara: "꧙", latin: "9" },
+          { aksara: "꧐", latin: "0" },
+        ],
+      };
+
+      const soalMenjodohkan = [
+        { aksara: "ꦲ", latin: "ha" },
+        { aksara: "ꦤ", latin: "na" },
+        { aksara: "ꦕ", latin: "ca" },
+        { aksara: "ꦫ", latin: "ra" },
+        { aksara: "ꦏ", latin: "ka" },
+      ];
+
+      const soalMenulis = [
+        { aksara: "ꦧꦸꦏꦸ", jawaban: "buku" },
+        { aksara: "ꦒꦸꦫꦸ", jawaban: "guru" },
+        { aksara: "ꦏꦺꦴꦭꦃ", jawaban: "kolah" },
+        { aksara: "ꦗꦮ", jawaban: "jawa" },
+        { aksara: "ꦩꦸꦫꦶꦢ꧀", jawaban: "murid" },
+      ];
+
+      // --- STATE ---
+      let scores = { match: 0, menulis: 0, uploads: 0 };
+      let matchTimer = null,
+        matchSeconds = 0;
+      let currentData = [];
+
+      // --- NAVIGATION ---
+      function showPage(page) {
+        document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+        document.getElementById("page-" + page).classList.add("active");
+        if (page === "main") showSection("wulangan");
+      }
+
+      function showSection(sec) {
+        document.querySelectorAll(".section-content").forEach((s) => s.classList.add("hidden"));
+        document.getElementById("sec-" + sec).classList.remove("hidden");
+        document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active-nav"));
+        const navBtn = document.querySelector(`[data-nav="${sec}"]`);
+        if (navBtn) navBtn.classList.add("active-nav");
+        if (sec === "gladhen") initMenjodohkan();
+        if (sec === "biji") updateScoreDisplay();
+      }
+
+      // --- MATERI ---
+      function showMateri(type) {
+        const container = document.getElementById("materi-content");
+        container.innerHTML = "";
+        const data = materiData[type];
+        data.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "aksara-card batik-border p-4 rounded-lg text-center";
+          card.style.background = "white";
+          card.innerHTML = `<div class="text-3xl mb-2" style="color:var(--dark-brown);">${item.aksara}</div><div class="text-sm font-bold" style="color:var(--gold);">${item.latin}</div>`;
+          container.appendChild(card);
+        });
+        document.getElementById("materi-detail").classList.remove("hidden");
+        document.querySelector("#sec-wulangan > .grid").classList.add("hidden");
+      }
+
+      function hideMateri() {
+        document.getElementById("materi-detail").classList.add("hidden");
+        document.querySelector("#sec-wulangan > .grid").classList.remove("hidden");
+      }
+
+      // --- GLADHEN: MENJODOHKAN ---
+      function showGladhen(type) {
+        document.getElementById("gladhen-menjodohkan").classList.toggle("hidden", type !== "menjodohkan");
+        document.getElementById("gladhen-menulis").classList.toggle("hidden", type !== "menulis");
+        document.getElementById("tab-menjodohkan").style.background = type === "menjodohkan" ? "var(--gold)" : "transparent";
+        document.getElementById("tab-menulis").style.background = type === "menulis" ? "var(--gold)" : "transparent";
+        if (type === "menulis") initMenulis();
+      }
+
+      function initMenjodohkan() {
+        clearInterval(matchTimer);
+        matchSeconds = 0;
+        document.getElementById("match-timer").textContent = "00:00";
+        document.getElementById("match-result").classList.add("hidden");
+        matchTimer = setInterval(() => {
+          matchSeconds++;
+          const m = String(Math.floor(matchSeconds / 60)).padStart(2, "0");
+          const s = String(matchSeconds % 60).padStart(2, "0");
+          document.getElementById("match-timer").textContent = m + ":" + s;
+        }, 1000);
+
+        const shuffledAksara = [...soalMenjodohkan].sort(() => Math.random() - 0.5);
+        const shuffledLatin = [...soalMenjodohkan].sort(() => Math.random() - 0.5);
+
+        const dragContainer = document.getElementById("drag-items");
+        const dropContainer = document.getElementById("drop-zones");
+        dragContainer.innerHTML = "";
+        dropContainer.innerHTML = "";
+
+        shuffledAksara.forEach((item, i) => {
+          const el = document.createElement("div");
+          el.className = "drag-item batik-border p-3 rounded-lg text-center text-2xl font-bold";
+          el.style.background = "white";
+          el.style.color = "var(--dark-brown)";
+          el.draggable = true;
+          el.dataset.latin = item.latin;
+          el.textContent = item.aksara;
+          el.id = "drag-" + i;
+          el.addEventListener("dragstart", (e) => {
+            e.dataTransfer.setData("text", e.target.id);
+            e.target.classList.add("dragging");
+          });
+          el.addEventListener("dragend", (e) => e.target.classList.remove("dragging"));
+          // Touch support
+          el.addEventListener("touchstart", handleTouchStart, { passive: false });
+          el.addEventListener("touchmove", handleTouchMove, { passive: false });
+          el.addEventListener("touchend", handleTouchEnd);
+          dragContainer.appendChild(el);
+        });
+
+        shuffledLatin.forEach((item, i) => {
+          const el = document.createElement("div");
+          el.className = "drop-zone p-3 rounded-lg text-center font-bold flex items-center justify-center";
+          el.style.color = "var(--medium-brown)";
+          el.dataset.answer = item.latin;
+          el.textContent = item.latin;
+          el.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            el.classList.add("over");
+          });
+          el.addEventListener("dragleave", () => el.classList.remove("over"));
+          el.addEventListener("drop", handleDrop);
+          dropContainer.appendChild(el);
+        });
+      }
+
+      let touchDragEl = null;
+      function handleTouchStart(e) {
+        e.preventDefault();
+        touchDragEl = e.target;
+        touchDragEl.classList.add("dragging");
+      }
+      function handleTouchMove(e) {
+        e.preventDefault();
+      }
+      function handleTouchEnd(e) {
+        if (!touchDragEl) return;
+        touchDragEl.classList.remove("dragging");
+        const touch = e.changedTouches[0];
+        const dropEl = document.elementFromPoint(touch.clientX, touch.clientY);
+        if (dropEl && dropEl.classList.contains("drop-zone")) {
+          processDrop(touchDragEl, dropEl);
+        }
+        touchDragEl = null;
+      }
+
+      function handleDrop(e) {
+        e.preventDefault();
+        const el = e.currentTarget;
+        el.classList.remove("over");
+        const dragId = e.dataTransfer.getData("text");
+        const dragEl = document.getElementById(dragId);
+        processDrop(dragEl, el);
+      }
+
+      function processDrop(dragEl, dropEl) {
+        if (dragEl.dataset.latin === dropEl.dataset.answer) {
+          dropEl.classList.add("correct");
+          dropEl.textContent = dragEl.textContent + " = " + dropEl.dataset.answer + " ✓";
+          dragEl.remove();
+          playTone(523, 0.2);
+          checkMatchComplete();
+        } else {
+          dropEl.classList.add("wrong");
+          setTimeout(() => dropEl.classList.remove("wrong"), 500);
+          playTone(200, 0.15);
+        }
+      }
+
+      function checkMatchComplete() {
+        if (document.querySelectorAll("#drag-items .drag-item").length === 0) {
+          clearInterval(matchTimer);
+          const correct = document.querySelectorAll(".drop-zone.correct").length;
+          scores.match = Math.round((correct / soalMenjodohkan.length) * 100);
+          document.getElementById("match-score").textContent = `Biji: ${scores.match}/100 • Wektu: ${document.getElementById("match-timer").textContent}`;
+          document.getElementById("match-result").classList.remove("hidden");
+        }
+      }
+
+      // --- GLADHEN: MENULIS ---
+      function initMenulis() {
+        const container = document.getElementById("menulis-questions");
+        container.innerHTML = "";
+        document.getElementById("menulis-result").classList.add("hidden");
+        soalMenulis.forEach((item, i) => {
+          const div = document.createElement("div");
+          div.className = "batik-border p-4 rounded-lg flex flex-col sm:flex-row items-center gap-4";
+          div.style.background = "white";
+          div.innerHTML = `<span class="text-3xl font-bold" style="color:var(--dark-brown);">${item.aksara}</span>
+                <span class="text-lg" style="color:var(--medium-brown);">→</span>
+                <input type="text" id="menulis-${i}" class="flex-1 border-2 rounded-lg px-3 py-2 w-full" style="border-color:var(--gold);" placeholder="Ketik wangsulan...">
+                <span id="menulis-check-${i}" class="text-xl"></span>`;
+          container.appendChild(div);
+        });
+      }
+
+      function checkMenulis() {
+        let correct = 0;
+        soalMenulis.forEach((item, i) => {
+          const input = document.getElementById("menulis-" + i);
+          const check = document.getElementById("menulis-check-" + i);
+          if (input.value.trim().toLowerCase() === item.jawaban) {
+            correct++;
+            check.textContent = "✓";
+            check.style.color = "#16a34a";
+            input.style.borderColor = "#16a34a";
+          } else {
+            check.textContent = "✗ " + item.jawaban;
+            check.style.color = "#dc2626";
+            input.style.borderColor = "#dc2626";
+          }
+        });
+        scores.menulis = Math.round((correct / soalMenulis.length) * 100);
+        document.getElementById("menulis-score").textContent = `Biji: ${scores.menulis}/100 (${correct}/${soalMenulis.length} leres)`;
+        document.getElementById("menulis-result").classList.remove("hidden");
+        playTone(correct === soalMenulis.length ? 659 : 330, 0.3);
+      }
+
+      // --- UPLOAD ---
+      function handleUpload(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          document.getElementById("preview-img").src = ev.target.result;
+          document.getElementById("upload-preview").classList.remove("hidden");
+          document.getElementById("upload-success").classList.add("hidden");
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function submitUpload() {
+        scores.uploads++;
+        document.getElementById("upload-preview").classList.add("hidden");
+        document.getElementById("upload-success").classList.remove("hidden");
+        document.getElementById("upload-input").value = "";
+      }
+
+      // --- SCORE ---
+      function updateScoreDisplay() {
+        document.getElementById("score-match").textContent = scores.match;
+        document.getElementById("score-menulis").textContent = scores.menulis;
+        const total = Math.round((scores.match + scores.menulis) / 2);
+        document.getElementById("score-total").textContent = total;
+
+        // Badges
+        if (scores.match > 0 || scores.menulis > 0) document.getElementById("badge-1").classList.add("earned");
+        if (total >= 80) document.getElementById("badge-2").classList.add("earned");
+        if (scores.uploads > 0) document.getElementById("badge-3").classList.add("earned");
+      }
+
+      // --- DATA SDK ---
+      async function saveScore() {
+        const statusEl = document.getElementById("save-status");
+        statusEl.classList.remove("hidden");
+        statusEl.innerHTML = '<span style="color:var(--medium-brown);">Nyimpen...</span>';
+
+        const total = Math.round((scores.match + scores.menulis) / 2);
+        let badges = [];
+        if (scores.match > 0 || scores.menulis > 0) badges.push("Warga Budaya Jawa");
+        if (total >= 80) badges.push("Ahli Aksara");
+        if (scores.uploads > 0) badges.push("Penulis Aksara Jawa");
+
+        if (currentData.length > 0) {
+          const record = currentData[currentData.length - 1];
+          record.menjodohkan_score = scores.match;
+          record.menulis_arti_score = scores.menulis;
+          record.total_score = total;
+          record.badge_earned = badges.join(", ");
+          record.upload_count = scores.uploads;
+          record.completed_at = new Date().toISOString();
+          const r = await window.dataSdk.update(record);
+          if (r.isOk) statusEl.innerHTML = '<span style="color:#16a34a;">✓ Biji sampun kasimpen!</span>';
+          else statusEl.innerHTML = '<span style="color:#dc2626;">Gagal nyimpen</span>';
+        } else {
+          if (currentData.length >= 999) {
+            statusEl.innerHTML = '<span style="color:#dc2626;">Wates data sampun kebak (999)</span>';
+            return;
+          }
+          const r = await window.dataSdk.create({
+            student_name: "Siswa",
+            menjodohkan_score: scores.match,
+            menulis_arti_score: scores.menulis,
+            total_score: total,
+            badge_earned: badges.join(", "),
+            upload_count: scores.uploads,
+            completed_at: new Date().toISOString(),
+          });
+          if (r.isOk) statusEl.innerHTML = '<span style="color:#16a34a;">✓ Biji sampun kasimpen!</span>';
+          else statusEl.innerHTML = '<span style="color:#dc2626;">Gagal nyimpen</span>';
+        }
+      }
+
+      const dataHandler = {
+        onDataChanged(data) {
+          currentData = data;
+          if (data.length > 0) {
+            const last = data[data.length - 1];
+            scores.match = last.menjodohkan_score || 0;
+            scores.menulis = last.menulis_arti_score || 0;
+            scores.uploads = last.upload_count || 0;
+            updateScoreDisplay();
+          }
+        },
+      };
+
+      // --- AUDIO (Web Audio API) ---
+      // --- AUDIO MUSIK MP3 ---
+      let audioPlaying = false;
+
+      const bgMusic = new Audio("audio/gamelan.mp3");
+      bgMusic.loop = true;
+      bgMusic.volume = 0.35;
+
+      function toggleAudio() {
+        if (!audioPlaying) {
+          bgMusic.play();
+
+          audioPlaying = true;
+
+          document.getElementById("audio-icon-on").classList.remove("hidden");
+
+          document.getElementById("audio-icon-off").classList.add("hidden");
+        } else {
+          bgMusic.pause();
+
+          audioPlaying = false;
+
+          document.getElementById("audio-icon-on").classList.add("hidden");
+
+          document.getElementById("audio-icon-off").classList.remove("hidden");
+        }
+      }
+
+      document.getElementById("audio-toggle").addEventListener("click", toggleAudio);
+
+            // --- INIT ---
+      document.addEventListener("DOMContentLoaded", async () => {
+        lucide.createIcons();
+        const r = await window.dataSdk.init(dataHandler);
+        if (!r.isOk) console.error("Data SDK init failed");
+      });
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'a139a896f6d4fe84',t:'MTc4Mjc4NTY3OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener) document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState && ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
